@@ -229,21 +229,22 @@ Jelaskan kondisi dan permasalahan data:
 
 
 #### Visualisasi 1: Class Distribution Plot Distribusi target Y (terima vs tidak terima kupon)
-[Insert gambar/plot]
+![klik](Images/.png)
+
 
 **Insight:**  
 Distribusi kelas target relatif seimbang dengan proporsi penerimaan kupon (kelas 1) sedikit lebih tinggi dibandingkan kelas tidak menerima (kelas 0), sehingga tidak diperlukan teknik data balancing.
 
 #### Visualisasi 2: Histogram Distribusi Usia
 
-[Insert gambar/plot]
+![klik](Images/.png)
 
 **Insight:**  
 Distribusi usia tidak sepenuhnya simetris sehingga imputasi median lebih tepat.
 
 #### Visualisasi 3: Bar Plot Jenis Kupon vs Penerimaan
 
-[Insert gambar/plot]
+![klik](Images/barplot_coupon_acceptance.png)
 
 **Insight:**  
 Beberapa jenis kupon memiliki tingkat penerimaan yang lebih tinggi dibandingkan jenis lainnya.
