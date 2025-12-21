@@ -3,19 +3,12 @@
 Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine Learning dan Deep Learning
 
 **Nama Mahasiswa:** Irma Reyta Julia Rahma
-
 **NIM:** 234311016
-
 **Program Studi:** Teknologi Rekayasa Perangkat Lunak
-
 **Mata Kuliah:** Data Science 
-
 **Dosen Pengampu:** Gus Nanang Syaifuddiin
-
 **Tahun Akademik:** 2025/5A 
-
 **Link GitHub Repository:** https://github.com/IrmReytaJ/234311016_Irma-Reyta_UASDS2025.git 
-
 **Link Video Pembahasan:** [URL Repository]
 
 ---
@@ -157,7 +150,7 @@ Model deep learning yang sesuai dengan jenis data.
 
 **[Jelaskan model deep learning yang Anda pilih dan alasannya]**
 
-Untuk pendekatan deep learning, digunakan Multilayer Perceptron (MLP) yang merupakan jenis jaringan saraf yang cocok untuk data tabular. Model ini terdiri dari satu lapisan input, dua lapisan tersembunyi (hidden layers), dan satu lapisan output dengan fungsi aktivasi sigmoid untuk menghasilkan prediksi biner. MLP dipilih karena kemampuannya dalam mempelajari representasi fitur yang lebih kompleks melalui proses pembelajaran berlapis. Model deep learning ini dilatih selama minimal 20 epoch menggunakan optimizer Adam dan fungsi loss binary cross-entropy. Kinerja model dievaluasi menggunakan data uji dengan metrik akurasi, classification report, dan confusion matrix.
+Model deep learning yang digunakan adalah Multilayer Perceptron (MLP) karena cocok untuk data tabular dan mampu menangkap pola non-linear. Model terdiri dari dua hidden layer dengan aktivasi ReLU dan regularisasi Dropout, serta output sigmoid untuk klasifikasi biner. Model dilatih menggunakan Adam dan binary cross-entropy, lalu dievaluasi dengan akurasi, classification report, dan confusion matrix.
 
 ---
 
@@ -212,12 +205,12 @@ Jelaskan setiap fitur/kolom yang ada dalam dataset.
 
 Jelaskan kondisi dan permasalahan data:
 
-- **Missing Values:** Ada, 4.05%
+- **Missing Values:** Tidak
 - **Duplicate Data:** Ada,74 dari seluruh data.
 - **Outliers:** Tidak.
 - **Imbalanced Data:** Ada, hanya 1.3% di kolom target (Y) relatif seimbang. Jadi tidak perlu teknik balancing.
-- **Noise:** Ada, setelah dilakukan analisis kategori menunjukkan adanya kategori langka pada fitur occupation dan education yang berpotensi menimbulkan noise, sehingga dilakukan penggabungan kategori minor dan penerapan encoding sesuai tipe variabel sebelum pemodelan.
-- **Data Quality Issues:** Setelah dilakukan pemeriksaan data,ditemukan data quality issues berupa missing value yang sangat tinggi pada kolom variable car, distribusi kategori yang tidak seimbang pada beberapa fitur kategorikal, serta keberadaan kategori langka pada fitur seperti occupation, education, dan maritalStatus. Selain itu, beberapa fitur kebiasaan menggunakan representasi ordinal non-numerik terdapat pada variabel Bar, CoffeeHouse, CarryAway, Restaurant yang memerlukan proses encoding khusus sebelum pemodelan.
+- **Noise:** Hasil deteksi noise menggunakan metode Z-score menunjukkan bahwa sekitar 2,09% data tergolong noisy. Proporsi ini relatif kecil sehingga tidak memberikan dampak signifikan terhadap performa model.
+- **Data Quality Issues:** Berdasarkan hasil analisis kualitas data, tidak ada nilai yang hilang dalam dataset. Namun, ditemukan 74 baris data yang sama, sehingga dihapus agar tidak mengganggu proses pemodelan. Dalam pemeriksaan nilai-nilai ekstrem, tidak ditemukan nilai yang terlalu besar atau terlalu kecil, sehingga tidak perlukan tindakan khusus.
 
 ### 4.4 Exploratory Data Analysis (EDA) - (**OPSIONAL**)
 
@@ -246,7 +239,7 @@ Distribusi kelas target relatif seimbang dengan proporsi penerimaan kupon (kelas
 [Insert gambar/plot]
 
 **Insight:**  
-Distribusi usia tidak sepenuhnya simetris sehingga imputasi median lebih tepat dibandingkan mean.
+Distribusi usia tidak sepenuhnya simetris sehingga imputasi median lebih tepat.
 
 #### Visualisasi 3: Bar Plot Jenis Kupon vs Penerimaan
 
@@ -265,25 +258,43 @@ Bagian ini menjelaskan **semua** proses transformasi dan preprocessing data yang
 **Aktivitas:**
 - Handling missing values
 - Removing duplicates
-- Handling outliers
+- Outlier detection
+- Handling imbalanced data
+- Noise detection
 - Data type conversion
 **[Jelaskan langkah-langkah data cleaning yang Anda lakukan]**
 ```
-Missing Values:
-- Fitur ‘car’ memiliki missing value sangat tinggi hamper 99% dari total data
-- Strategi: Kolom ini dihapus dari dataset
-- Alasan: Karena tidak memiliki informasi yang cukup untuk mendukung proses analisis dan pemodelan.
-```
-```
-Duplikat Data:
-- Ditemukan beberapa data duplikat dalam dataset yang berjumlah 74
-- Strategi: menghapus seluruh data duplikat.
-```
-```
-Data Type Conversion:
-- Pada fitur kategorikal seperti Bar, CoffeeHouse, age, dan expiration memiliki urutan alami.
-- Strategi: Menggunakan ordinal encoding untuk mengonversi kategori menjadi nilai numerik.
-- Alasan: Encoding ordinal mempertahankan hubungan berurutan antar kategori sehingga lebih representatif bagi model.
+Handling Missing Values
+-	Ditemukan beberapa fitur dengan missing value, terutama pada fitur car yang memiliki nilai kosong hampir 99% dari total data.
+-	Strategi: Kolom car dihapus dari dataset.
+-	Alasan: Jumlah data valid terlalu sedikit sehingga tidak memberikan informasi yang cukup untuk mendukung analisis dan pemodelan.
+-	Untuk fitur lain dengan missing value dalam jumlah kecil, dilakukan: Imputasi median untuk data numerik dan Imputasi modus untuk data kategorikal.
+
+Removing Duplicates
+-	Ditemukan 74 data duplikat dalam dataset.
+-	Strategi: Seluruh data duplikat dihapus.
+-	Alasan: Data duplikat dapat menyebabkan bias pada distribusi data dan membuat model terlalu condong pada pola tertentu.
+
+Outlier Detection
+-	Dilakukan pengecekan nilai ekstrem menggunakan pendekatan statistik pada fitur numerik.
+-	Hasil: Tidak ditemukan outlier yang signifikan.
+-	Alasan: Sebaran data masih berada dalam rentang wajar sehingga tidak diperlukan penanganan khusus.
+
+Handling Imbalanced Data
+-	Distribusi kelas target dianalisis dan menunjukkan ketidakseimbangan yang sangat ringan.
+-	Strategi: Tidak dilakukan teknik balancing tambahan seperti oversampling atau undersampling.
+-	Alasan: Proporsi kelas masih cukup seimbang dan tidak berpotensi menimbulkan bias besar pada model.
+
+Noise Detection
+-	Dilakukan pengecekan data yang tidak konsisten atau menyimpang.
+-	Hasil: Noise hanya sekitar 2,09% dari total data.
+-	Alasan: Persentase noise tergolong kecil sehingga tidak berdampak signifikan terhadap performa model.
+
+Data Type Conversion & Preprocessing
+-	Dilakukan penyesuaian tipe data agar sesuai dengan kebutuhan pemodelan.
+-	Fitur kategorikal diubah melalui encoding, sedangkan fitur numerik dilakukan scaling.
+-	Alasan: Proses ini diperlukan agar data kompatibel dengan algoritma machine learning dan deep learning yang digunakan.
+
 ```
 
 
@@ -291,21 +302,19 @@ Data Type Conversion:
 **Aktivitas:**
 
 - Feature extraction
-- Feature selection
+- Feature Scaling
 
 **[Jelaskan feature engineering yang Anda lakukan]**
 
-Feature extraction dilakukan melalui proses encoding data kategorikal, di mana informasi kategori diubah menjadi representasi numerik yang dapat diproses oleh algoritma machine learning dan deep learning. 
+Feature Extraction
+Feature extraction dilakukan melalui encoding fitur kategorikal agar data mentah dapat diproses oleh algoritma machine learning.
+Untuk fitur kategorikal yang memiliki urutan alami (misalnya: rentang usia dan frekuensi kunjungan), digunakan Ordinal Encoding agar hubungan urutan tetap terjaga.
+Untuk fitur kategorikal yang tidak memiliki urutan (misalnya: gender, destination, coupon), digunakan One-Hot Encoding untuk menghindari asumsi urutan yang keliru.
 
-Teknik yang digunakan:
-One-Hot Encoding untuk fitur kategorikal nominal seperti destination, weather, coupon, dan time
-Label Encoding / Ordinal Encoding untuk fitur yang memiliki urutan alami, seperti frekuensi kunjungan (Bar, CoffeeHouse, RestaurantLessThan20, Restaurant20To50)
-Proses ini memungkinkan model untuk memahami perbedaan antar kategori tanpa kehilangan informasi penting.
+Feature Scaling
+Seluruh fitur numerik distandarisasi menggunakan StandardScaler.
+Alasan: Scaling diperlukan agar semua fitur berada pada skala yang sama, terutama untuk model berbasis jarak dan deep learning, sehingga proses training menjadi lebih stabil dan efisien.
 
-Feature selection dilakukan secara manual dan berbasis pemahaman domain, dengan mempertimbangkan:
-Relevansi fitur terhadap keputusan penerimaan kupon
-Proporsi missing values yang terlalu besar
-Berdasarkan analisis missing values, fitur car dihapus dari dataset karena memiliki jumlah data hilang yang sangat tinggi dan dinilai tidak memberikan kontribusi signifikan terhadap prediksi
 
 ### 5.3 Data Transformation
 
@@ -360,7 +369,7 @@ Stratified split digunakan untuk menjaga proporsi kelas target tetap konsisten a
 
 **[Jelaskan jika Anda melakukan data balancing]**
 
-- Proses data balancing tidak diterapkan.
+```Proses data balancing tidak diterapkan.```
 
 ### 5.6 Ringkasan Data Preparation
 
@@ -431,7 +440,7 @@ y_pred_baseline = model_baseline.predict(X_test_scaled)
 
 **[Tuliskan hasil evaluasi awal, akan dijelaskan detail di Section 7]**
 
-Pada tahap ini, model baseline Logistic Regression menghasilkan akurasi sebesar 65,58% pada data uji, yang menunjukkan bahwa model mampu memberikan performa awal yang cukup baik dalam memprediksi penerimaan kupon oleh pengemudi. Berdasarkan classification report, model menunjukkan kinerja yang relatif lebih baik dalam mengidentifikasi kelas penolakan kupon (kelas 0) dengan nilai recall sebesar 68%, yang berarti sebagian besar pengemudi yang menolak kupon.
+Pada tahap ini, Model baseline Logistic Regression menghasilkan akurasi 65,58% dengan jumlah false negative yang relatif tinggi, menunjukkan keterbatasan dalam mendeteksi kelas positif dan menjadi dasar pembanding untuk model lanjutan.
 
 ---
 
@@ -471,7 +480,7 @@ Karena Model Random Forest mampu menangani data dengan karakteristik kompleks se
 ```
 
 **Hyperparameter Tuning (jika dilakukan):**
--
+``` Tidak menggunakan```
 
 #### 6.2.3 Implementasi (Ringkas)
 
@@ -491,7 +500,7 @@ y_pred_rf = rf.predict(X_test)
 
 **[Tuliskan hasil evaluasi, akan dijelaskan detail di Section 7]**
 
-Dari hasil pengujian, Model Random Forest menghasilkan akurasi sebesar 73,83% pada data uji, yang menunjukkan peningkatan performa dibandingkan model baseline. Berdasarkan classification report, model ini mampu memberikan kinerja yang lebih seimbang pada kedua kelas. Nilai recall untuk kelas penolakan kupon (kelas 0) sebesar 65%, sedangkan recall untuk kelas penerimaan kupon (kelas 1) mencapai 81%, yang mengindikasikan bahwa Random Forest lebih efektif dalam mengidentifikasi penerimaan kupon. Secara keseluruhan, Random Forest mampu menangkap pola yang lebih kompleks dan memberikan performa prediksi yang lebih baik.
+Pada tahap ini, Random Forest mencapai akurasi 73,83% dengan recall tinggi pada kelas positif. Confusion matrix menunjukkan false negative yang relatif rendah, sehingga model mampu mendeteksi sebagian besar kasus positif secara konsisten
 
 ---
 
@@ -522,18 +531,20 @@ Model Multilayer Perceptron (MLP) dipilih karena dataset In-Vehicle Coupon Recom
 
 **Contoh:**
 ```
-1. Input Layer: n_features
-2. Dense: 32, ReLU
-3. Dropout aktivasi 0.3
-4. Dense: 16, ReLU
-5. Dropout aktivasi 0.3
-6. Output Layer: 1, Sigmoid
+| No | Layer                 | Jumlah Neuron | Aktivasi | Fungsi Utama |
+|----|-----------------------|---------------|----------|--------------|
+| 1  | Dense (Input Layer)   | 32            | ReLU     | Mengekstraksi pola awal dari seluruh fitur input |
+| 2  | Dropout               | 30%           | –        | Mengurangi overfitting dengan menonaktifkan neuron secara acak |
+| 3  | Dense (Hidden Layer)  | 16            | ReLU     | Memperdalam pemahaman pola data |
+| 4  | Dropout               | 30%           | –        | Menstabilkan model dan mencegah ketergantungan neuron |
+| 5  | Dense (Output Layer)  | 1             | Sigmoid  | Menghasilkan probabilitas kelas (0 atau 1) |
 
+None adalah jumlah data (batch size) biasanya fleksibel (32, 64, 128 data per batch) semakin kecil jumlah neuron/layer model akan lebih sederhana, model stabil danrisiko overfittingnya kecil.
 
-Total params: 8,549 
-Trainable params: 2,849 
+Total params: 2,849 
+Trainable params: 2,849
 Non-trainable params: 0 
-Optimizer params: 5,700 
+
 ```
 
 #### 6.3.3 Input & Preprocessing Khusus
@@ -612,7 +623,7 @@ print(confusion_matrix(y_test, y_pred_dl))
 
 **Training Time:**  
 
-44 detik, bisa berubah.
+33 detik, bisa berubah.
 
 **Computational Resource:**  
 
@@ -627,33 +638,38 @@ CPU platform: Google Colab
 2. **Training & Validation Accuracy/Metric** per epoch
 
 **Analisis Training:**
-- Apakah model mengalami overfitting? Ya
+- Apakah model mengalami overfitting? Tidak terlihat overfitting.
   
-  Model Deep Learning menunjukkan overfitting ringan, yang ditandai dengan perbedaan performa antara data training dan validation, baik dari sisi loss maupun accuracy.
-  Meskipun demikian, performa pada data testing masih stabil dan tidak mengalami penurunan signifikan, sehingga model masih mampu melakukan generalisasi dengan cukup baik.
+Train loss dan validation loss sama-sama turun dan jaraknya kecil.
+Accuracy train dan validation juga bergerak searah, tidak saling menjauh.
+
 
 - Apakah model sudah converge? Ya
-  Karena model telah mencapai konvergensi yang ditunjukkan oleh stabilnya nilai loss dan accuracy pada data training dan validasi artinya model sudah mencapai batas kemampuan belajar dari data yang ada.
-  
+- 
+Penurunan loss mulai melambat dan stabil di epoch akhir. Tidak ada lonjakan besar di loss maupun accuracy.
+
 - Apakah perlu lebih banyak epoch? Tidak
-  Karena dapat menyebabkan overfitting.
+Karena dapat menyebabkan overfitting.
 
 #### 6.3.7 Model Summary
 
 ```
-| Layer (Type) | Output Shape | Parameter |
-|-------------|--------------|-----------|
-| Dense | (None, 32) | 2,304 |
-| Dropout | (None, 32) | 0 |
-| Dense | (None, 16) | 528 |
-| Dropout | (None, 16) | 0 |
-| Dense | (None, 1) | 17 |
+| No | Layer    | Output Shape | Jumlah Parameter | Keterangan |
+|----|----------|--------------|------------------|------------|
+| 1  | Dense    | (None, 32)   | 2.304            | Hidden layer pertama dengan aktivasi ReLU |
+| 2  | Dropout  | (None, 32)   | 0                | Dropout 30% untuk mencegah overfitting |
+| 3  | Dense    | (None, 16)   | 528              | Hidden layer kedua dengan aktivasi ReLU |
+| 4  | Dropout  | (None, 16)   | 0                | Dropout 30% |
+| 5  | Dense    | (None, 1)    | 17               | Output layer dengan aktivasi Sigmoid |
+
 
 Parameter model:
-Total params: 8,549 
+Total params: 2,849 
 Trainable params: 2,849 
-Non-trainable params: 0 
-Optimizer params: 5,700 
+Non-trainable parameters: 0
+
+Penjelasan singkat:
+Model menggunakan dua hidden layer dengan aktivasi ReLU dan dropout 30% untuk mengurangi overfitting. Dense pertama (32 neuron) mengekstraksi pola awal, sedangkan dense kedua (16 neuron) memperdalam pemahaman pola data. Output layer menggunakan 1 neuron dengan aktivasi Sigmoid untuk klasifikasi biner. Total terdapat 2.849 parameter dan seluruhnya trainable, sehingga model belajar sepenuhnya dari data.
 
 ```
 
@@ -752,10 +768,10 @@ Optimizer params: 5,700
 **Metrik:**
 
 ```
-- Accuracy: 0.72
-- Precision: 0.72
-- Recall: 0.75
-- F1-Score: 0.75
+- Accuracy: 0.71
+- Precision: 0.70
+- Recall: 0.84
+- F1-Score: 0.77
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -771,11 +787,12 @@ Optimizer params: 5,700
 
 **Tabel Perbandingan:**
 
-| Model | Accuracy | Precision | Recall | F1-Score | Training Time | Inference Time |
-|------|----------|-----------|--------|----------|---------------|----------------|
-| Baseline (Model 1) | 0.65 | 0.72 | 0.63 | 0.67 | 0.2s | 0.001s |
-| Advanced (Model 2) | 0.73 | 0.74 | 0.80 | 0.77 | 1.8s | 0.12s |
-| Deep Learning (Model 3) | 0.72 | 0.75 | 0.75 | 0.75 | 44s | 0.33s |
+| Model                    | Accuracy | Precision | Recall | F1-Score | Training Time | Inference Time |
+|--------------------------|----------|-----------|--------|----------|---------------|----------------|
+| Baseline (Model 1)       | 0.65     | 0.72      | 0.63   | 0.67     | 0.20s         | 0.00s          |
+| Advanced (Model 2)       | 0.73     | 0.74      | 0.80   | 0.77     | 1.38s         | 0.06s          |
+| Deep Learning (Model 3)  | 0.71     | 0.70      | 0.84   | 0.77     | 32s           | 0.14s          |
+
 
 **Visualisasi Perbandingan:**  
 [Insert bar chart atau plot perbandingan metrik]
@@ -786,26 +803,30 @@ Optimizer params: 5,700
 
 1. **Model Terbaik:**  
    [Sebutkan model mana yang terbaik dan mengapa]
-   Model terbaik berdasarkan hasil evaluasi adalah Random Forest, karena memiliki akurasi dan F1-score lebih tinggi dibandingkan baseline Logistic Regression.
+Model terbaik berdasarkan hasil evaluasi adalah Random Forest, karena memiliki akurasi dan F1-score lebih tinggi dibandingkan baseline Logistic Regression.
    
 2. **Perbandingan dengan Baseline:**  
    [Jelaskan peningkatan performa dari baseline ke model lainnya]
-   Random Forest menunjukkan peningkatan terbesar terutama di Recall dan F1-score, sehingga lebih baik dari baseline. Sedangkan, Deep Learning juga meningkat dari baseline, tapi sedikit lebih rendah dari Random Forest di accuracy dan F1-score.
+Random Forest menunjukkan peningkatan terbesar terutama di Recall dan F1-score, sehingga lebih baik dari baseline. Sedangkan, Deep Learning juga meningkat dari baseline, tapi sedikit lebih rendah dari Random Forest di accuracy dan F1-score.
 
 3. **Trade-off:**  
    [Jelaskan trade-off antara performa vs kompleksitas vs waktu training]
-   Logistic Regression cepat namun performanya rendah, Random Forest memberikan performa tinggi dengan waktu training sedang, sedangkan Deep Learning menawarkan recall tinggi dengan konsekuensi waktu training yang jauh lebih lama.
+Random Forest merupakan model terbaik karena memiliki akurasi dan F1-score tertinggi dengan performa yang stabil. Dibandingkan baseline Logistic Regression, kedua model lanjutan menunjukkan peningkatan signifikan, terutama dalam menangkap pola non-linear. Trade-off yang muncul adalah semakin tinggi kompleksitas model, semakin besar kebutuhan waktu training, namun tidak selalu diikuti peningkatan performa yang sepadan.
    
 5. **Error Analysis:**  
    [Jelaskan jenis kesalahan yang sering terjadi, kasus yang sulit diprediksi]
-   •	Kesalahan umum: semua model sering salah memprediksi kelas 0 sebagai kelas 1 (False Positive tinggi).
-   •	Model baseline (Logistic Regression): FN tinggi → kesulitan memprediksi kelas 1.
-   •	Random Forest: lebih seimbang, FN menurun dibanding baseline.
-   •	Deep Learning (MLP): akurat untuk kelas 1, tapi FP tinggi pada kelas 0 → kasus sulit diprediksi adalah instance dengan fitur mirip antar kelas.
+   
+| Model                         | TN  | FP  | FN  | TP  |
+|------------------------------|-----|-----|-----|-----|
+| Logistic Regression (Baseline)| 742 | 349 | 519 | 912 |
+| Random Forest                | 705 | 386 | 274 | 1157|
+| Deep Learning (MLP)          | 603 | 488 | 201 | 1220|
+
+Logistic Regression cenderung menghasilkan False Negative karena keterbatasan dalam menangkap pola kompleks. Random Forest berhasil mengurangi FN namun meningkatkan FP. Deep Learning paling baik dalam mendeteksi kelas positif, tetapi menghasilkan FP tertinggi. Kesalahan paling sering terjadi pada data dengan pola yang mirip antar kelas dan berada di batas keputusan model.
 
 7. **Overfitting/Underfitting:**  
    [Analisis apakah model mengalami overfitting atau underfitting]
-   Berdasarkan perbandingan performa data training dan data testing, model tidak menunjukkan gejala overfitting yang parah. Hanya pada model Deep Learning terdapat overfitting ringan karena performa training cenderung lebih tinggi dibandingkan testing.
+Berdasarkan perbandingan training dan validation loss serta accuracy, model Deep Learning (MLP) tidak mengalami underfitting maupun overfitting yang signifikan. Kurva loss dan accuracy menunjukkan pola yang stabil dengan jarak yang kecil antara data training dan validasi, menandakan model berada pada kondisi good fit.
    
 ---
 
@@ -819,12 +840,14 @@ Random Fores
 
 **Alasan:**  
 [Jelaskan mengapa model tersebut lebih unggul]
+
 •	Memiliki akurasi (0.7383) dan F1-score (0.7780) tertinggi dibanding baseline (Logistic Regression) dan Deep Learning (MLP).
 •	Lebih stabil dan seimbang dalam memprediksi kedua kelas, terlihat dari confusion matrix: False Negative menurun dibanding baseline, False Positive relatif rendah dibanding Deep Learning.
 
 **Pencapaian Goals:**  
 [Apakah goals di Section 3.2 tercapai? Jelaskan]
-memprediksi penerimaan kupon oleh pengemudi, tiga pendekatan pemodelan (baseline, machine learning, dan deep learning) telah dibangun dan dibandingkan, serta kinerjanya dievaluasi secara objektif menggunakan metrik klasifikasi seperti accuracy, F1-score, confusion matrix, dan ROC-AUC. Dari evaluasi, Random Forest ditetapkan sebagai model terbaik, dan seluruh proses pemodelan disusun secara terstruktur sehingga dapat direproduksi.
+
+Semua goals sudah tercapai, karena Model ML berhasil dikembangkan untuk memprediksi penerimaan kupon oleh pengemudi, tiga pendekatan pemodelan (baseline, machine learning, dan deep learning) telah dibangun dan dibandingkan, serta kinerjanya dievaluasi secara objektif menggunakan metrik klasifikasi seperti accuracy, F1-score, confusion matrix, dan ROC-AUC. Dari evaluasi, Random Forest ditetapkan sebagai model terbaik, dan seluruh proses pemodelan disusun secara terstruktur sehingga dapat direproduksi.
 
 ### 8.2 Key Insights
 
@@ -836,7 +859,7 @@ memprediksi penerimaan kupon oleh pengemudi, tiga pendekatan pemodelan (baseline
 
 **Insight dari Modeling:**
 - Random Forest lebih stabil: dibanding baseline dan deep learning, Random Forest memberikan performa terbaik dengan False Negative dan False Positive yang relatif seimbang.
-- Deep Learning memiliki overfitting ringan: Meskipun akurasi tinggi untuk kelas 1, model sering salah memprediksi kelas 0 sebagai kelas 1, menunjukkan sensitivitas terhadap dominasi kelas tertentu.
+- Perbedaan performa antar model menunjukkan bahwa data memiliki pola non linear dan kompleks.
 
 
 ### 8.3 Kontribusi Proyek
@@ -901,12 +924,11 @@ Saran pengembangan untuk proyek selanjutnya:
 **Main Libraries & Versions:**
 
 ```
-pandas: 2.2.2
-numpy: 2.0.2
-matplotlib: 3.10.0
-seaborn: 0.13.2
-scikit-learn: 1.6.1
-tensorflow: 2.19.0
+pandas ==2.2.2
+numpy == 2.0.2
+scikit-learn ==1.6.1
+matplotlib ==3.10.0
+seaborn ==.13.2
 
 # Deep Learning Framework (pilih salah satu)
 tensorflow: 2.19.0
