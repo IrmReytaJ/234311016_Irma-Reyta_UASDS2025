@@ -2,12 +2,12 @@
 Gunakaan dataset mini projek sebelumnya
 Sebelum mengumpulkan proyek, pastikan:
 ### **Laporan (PDF/Word/Markdown):**
-- [ ] Semua section terisi lengkap
-- [ ] Ada 3 model yang dijelaskan
-- [ ] Ada visualisasi EDA (min. 3)
-- [ ] Ada hasil evaluasi ketiga model
-- [ ] Ada link GitHub yang dapat diakses
-- [ ] Ada link video penjeloasan proyek
+- [x] Semua section terisi lengkap
+- [x] Ada 3 model yang dijelaskan
+- [xx] Ada visualisasi EDA (min. 3)
+- [x] Ada hasil evaluasi ketiga model
+- [x] Ada link GitHub yang dapat diakses
+- [ ] Ada link video penjelasan proyek
 
 ### **GitHub Repository:**
 - [ ] Kode dapat dijalankan (tested)
