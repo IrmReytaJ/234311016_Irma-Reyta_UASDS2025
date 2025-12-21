@@ -1,14 +1,21 @@
 ## INFORMASI PROYEK
-Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine Learning dan Deep Learning
 **Judul Proyek:**  
+Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine Learning dan Deep Learning
 
 **Nama Mahasiswa:** Irma Reyta Julia Rahma
+
 **NIM:** 234311016
+
 **Program Studi:** Teknologi Rekayasa Perangkat Lunak
+
 **Mata Kuliah:** Data Science 
+
 **Dosen Pengampu:** Gus Nanang Syaifuddiin
+
 **Tahun Akademik:** 2025/5A 
+
 **Link GitHub Repository:** https://github.com/IrmReytaJ/234311016_Irma-Reyta_UASDS2025.git 
+
 **Link Video Pembahasan:** [URL Repository]
 
 ---
@@ -42,12 +49,14 @@ Pada proyek ini, mahasiswa diharapkan dapat:
 > Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press.
 
 **[Jelaskan konteks dan latar belakang proyek]**
+
 Prediksi dan klasifikasi adalah tugas penting dalam analisis data yang sering digunakan untuk membantu pengambilan keputusan secara otomatis di berbagai bidang seperti kesehatan, pendidikan, dan sistem informasi. Dalam pendekatan supervised learning, beberapa model seperti Logistic Regression dan Random Forest sering dipilih karena kemampuan mereka untuk belajar dari data yang memiliki label dan menghubungkan antara fitur masukan dengan kelas yang dituju. Sebagai contoh, penelitian yang membandingkan kedua metode ini dalam klasifikasi penyakit kulit menunjukkan bahwa keduanya efektif dalam memprediksi kategori data klinis. Hasil penelitian ini dinilai berdasarkan metrik seperti akurasi, presisi, dan recall sebagai ukuran kinerja model (Jauhari dkk., 2025).
 Logistic Regression adalah metode untuk memprediksi kelas suatu kejadian dengan menghitung probabilitasnya menggunakan fungsi logit. Metode ini bisa digunakan untuk klasifikasi dua kelas atau lebih dengan hasil yang mudah diartikan. Sementara itu, Random Forest adalah algoritma yang membuat banyak pohon keputusan dan menggabungkan hasilnya agar prediksi lebih akurat dan stabil, terutama ketika data memiliki hubungan antar fitur yang tidak linear. Beberapa penelitian menunjukkan bahwa Random Forest sering memberikan hasil yang lebih baik dalam tugas klasifikasi karena mampu menangani fitur yang rumit (Jauhari dkk., 2025).
 Selain metode konvensional, pendekatan Deep Learning seperti Multilayer Perceptron (MLP) semakin digunakan untuk tugas klasifikasi. MLP adalah jenis jaringan saraf tiruan berlapis yang bekerja dengan cara meneruskan informasi dari lapisan ke lapisan berikutnya. Jaringan ini mampu belajar representasi data yang tidak linear melalui neuron tersembunyi dan fungsi aktivasi nonlinier. Keunggulan utama MLP terlihat ketika menangani pola yang kompleks, karena model ini bisa mengambil ke dalam pertimbangan interaksi antar fitur yang sulit dipahami oleh model linear biasa (“Multilayer Perceptron,” 2025)
 Penelitian-penelitian telah mengevaluasi dan membandingkan bagaimana baiknya setiap model klasifikasi bekerja dalam berbagai situasi. Contohnya, ada penelitian yang membandingkan Logistic Regression, Random Forest, dan metode lain seperti SVM untuk mengklasifikasikan data medis atau sosial. Hasilnya menunjukkan bahwa setiap model memiliki kelebihan dan kekurangan, tergantung pada jenis data yang digunakan (Handayani, 2021)
 
 **referensi**
+
 > Handayani, F. (2021). Komparasi Support Vector Machine, Logistic Regression Dan Artificial Neural Network Dalam Prediksi Penyakit Jantung. Jurnal Edukasi dan Penelitian Informatika (JEPIN), 7(3), 329. https://doi.org/10.26418/jp.v7i3.48053
 > Jauhari, S., Dinata, R. K., & Razi, A. (2025). PERBANDINGAN METODE LOGISTIC REGRESSION DAN RANDOM FOREST DALAM KLASIFIKASI PENYAKIT KULIT MULTIKELAS: COMPARISON OF LOGISTIC REGRESSION AND RANDOM FOREST METHODS IN MULTICLASS SKIN DISEASE CLASSIFICATION | Rabit : Jurnal Teknologi dan Sistem Informasi Univrab. 
 > Multilayer perceptron. (2025). Dalam Wikipedia. https://en.wikipedia.org/w/index.php?title=Multilayer_perceptron&oldid=1316855641
@@ -58,6 +67,7 @@ Penelitian-penelitian telah mengevaluasi dan membandingkan bagaimana baiknya set
 Tuliskan 2–4 pernyataan masalah yang jelas dan spesifik.
 
 **[Tulis problem statements Anda di sini]**
+
 1.	Diperlukan suatu model yang mampu memprediksi apakah seorang pengemudi akan menerima atau menolak kupon (Y) berdasarkan kondisi perjalanan, karakteristik pribadi, dan jenis kupon yang ditawarkan
 2.	Dataset terdiri dari berbagai fitur kategorikal dan numerik seperti waktu, cuaca, tujuan, serta kebiasaan pengguna, sehingga diperlukan pendekatan machine learning yang mampu mengenali pola dari kombinasi fitur tersebut
 3.	Data survei memiliki nilai kosong dan atribut kategorikal, sehingga diperlukan proses preprocessing data agar dapat digunakan secara optimal dalam pemodelan machine learning
@@ -89,6 +99,7 @@ Model sederhana sebagai pembanding dasar.
 - Naive Bayes
 
 **[Jelaskan model baseline yang Anda pilih dan alasannya]**
+
 Model baseline yang digunakan untuk dataset yang terpilih (In-Vehicle Coupon Recommendation.csv) adalah Logistic Regression. Model ini dipilih karena sesuai untuk permasalaha klasifikasi biner, yaitu memprediksi apakah kupon akan diterima atau ditolak pengemudi. Logistic Regression mudah diinterpretasikan, dan mampu memberikan gambaran awal mengenai hubungan antara fitur input dengan variable target. Model ini digunakan sebagai tolok ukur awal untuk menilai apakah model yang lebih kompleks mampu memberikan peningkatan performa yang signifikan.
 
 #### **Model 2 – Advanced / ML Model**
@@ -102,6 +113,7 @@ Model machine learning yang lebih kompleks.
 - PCA / dimensionality reduction (untuk preprocessing)
 
 **[Jelaskan model advanced yang Anda pilih dan alasannya]**
+
 Model ini dipilih karena mampu menangani data tabular yang terdiri dari fitur numerik serta fitur kategorikal yang telah melalui proses encoding. Random Forest bekerja dengan menggabungkan sejumlah pohon keputusan melalui teknik ensemble, sehingga menghasilkan model yang lebih stabil dan tidak mudah mengalami overfitting dibandingkan satu pohon keputusan tunggal. Model ini diharapkan mampu menangkap hubungan non-linier dan pola yang lebih kompleks pada data dibandingkan model baseline. Evaluasi performa model dilakukan menggunakan data uji dengan metrik akurasi, classification report, dan confusion matrix.
 
 #### **Model 3 – Deep Learning Model (WAJIB)**
@@ -144,6 +156,7 @@ Model deep learning yang sesuai dengan jenis data.
 - ❌ Tidak ada evaluasi pada test set
 
 **[Jelaskan model deep learning yang Anda pilih dan alasannya]**
+
 Untuk pendekatan deep learning, digunakan Multilayer Perceptron (MLP) yang merupakan jenis jaringan saraf yang cocok untuk data tabular. Model ini terdiri dari satu lapisan input, dua lapisan tersembunyi (hidden layers), dan satu lapisan output dengan fungsi aktivasi sigmoid untuk menghasilkan prediksi biner. MLP dipilih karena kemampuannya dalam mempelajari representasi fitur yang lebih kompleks melalui proses pembelajaran berlapis. Model deep learning ini dilatih selama minimal 20 epoch menggunakan optimizer Adam dan fungsi loss binary cross-entropy. Kinerja model dievaluasi menggunakan data uji dengan metrik akurasi, classification report, dan confusion matrix.
 
 ---
@@ -151,9 +164,11 @@ Untuk pendekatan deep learning, digunakan Multilayer Perceptron (MLP) yang merup
 ## 4. DATA UNDERSTANDING
 ### 4.1 Informasi Dataset
 **Sumber Dataset:**  
+
 UCI ML Repository (https://archive.ics.uci.edu/dataset/603/in+vehicle+coupon+recommendation)
 
 **Deskripsi Dataset:**
+
 - Jumlah baris (rows): 12684
 - Jumlah kolom (columns/features): 25 + 1 (target/Y)
 - Tipe data: Tabular
@@ -163,6 +178,7 @@ UCI ML Repository (https://archive.ics.uci.edu/dataset/603/in+vehicle+coupon+rec
 ### 4.2 Deskripsi Fitur
 Jelaskan setiap fitur/kolom yang ada dalam dataset.
 **[Buat tabel deskripsi fitur Anda di sini]**
+
 | Nama Fitur | Tipe Data | Deskripsi | Contoh Nilai |
 |-----------|-----------|-----------|--------------|
 | destination | Categorical | Tujuan perjalanan pengemudi | Home, Work, No Urgent Place |
@@ -273,10 +289,12 @@ Data Type Conversion:
 
 ### 5.2 Feature Engineering
 **Aktivitas:**
+
 - Feature extraction
 - Feature selection
 
 **[Jelaskan feature engineering yang Anda lakukan]**
+
 Feature extraction dilakukan melalui proses encoding data kategorikal, di mana informasi kategori diubah menjadi representasi numerik yang dapat diproses oleh algoritma machine learning dan deep learning. 
 
 Teknik yang digunakan:
@@ -316,11 +334,13 @@ Berdasarkan analisis missing values, fitur car dihapus dari dataset karena memil
 - Differencing
 
 **[Jelaskan transformasi yang Anda lakukan]**
+
 Encoding data kategorikal, karena algoritma ML tidak dapat memproses data bertipe teks maka perlu dilakukan transformasi ke dalam bentuk numerik. Hal yang dilakukan yaitu menggunakan ordinal encoding untuk data kategorikal yang memiliki urutan agar mempertahankan urutannya dan one-hot encoding untuk data kategorikal yang tidak memiliki urutan agar mencegah bias.
 
 ### 5.4 Data Splitting
 
 **Strategi pembagian data:**
+
 ```
 Menggunakan stratified split untuk mempertahankan distribusi kelas:
 - Training: 80% (10.088 samples)
@@ -328,6 +348,7 @@ Menggunakan stratified split untuk mempertahankan distribusi kelas:
 ```
 
 **[Jelaskan strategi splitting Anda dan alasannya]**
+
 Stratified split digunakan untuk menjaga proporsi kelas target tetap konsisten antara data latih dan data uji sehingga evaluasi model menjadi lebih adil dan representatif.
 
 ### 5.5 Data Balancing (jika diperlukan)
@@ -338,6 +359,7 @@ Stratified split digunakan untuk menjaga proporsi kelas target tetap konsisten a
 - Ensemble sampling
 
 **[Jelaskan jika Anda melakukan data balancing]**
+
 - Proses data balancing tidak diterapkan.
 
 ### 5.6 Ringkasan Data Preparation
@@ -345,14 +367,17 @@ Stratified split digunakan untuk menjaga proporsi kelas target tetap konsisten a
 **Per langkah, jelaskan:**
 1. **Apa** yang dilakukan
 **[Jelaskan ]**
+
 Data preparation dilakukan dengan beberapa tahapan, dimulai dari data cleaning untuk menangani missing values, menghapus duplikat, menganalisis outlier, dan menyesuaikan tipe data dengan teknik encoding. Selanjutnya membagi data menjadi data latih dan data uji untuk keperluan model.
 
-2. **Mengapa** penting
+3. **Mengapa** penting
 **[Jelaskan Mengapa ?]**
+
 Karena untuk memastkan kualitas dan konsistensi data, serta mencegah bias yang dapat memengaruhi kinerja dan keakuratan model machine learning.
 
-3. **Bagaimana** implementasinya
+5. **Bagaimana** implementasinya
 **[Jelaskan Bagaimana]**
+
 Implementasi dilakukan dengan mengidentifikasi dan menangani nilai hilang, menghapus baris duplikat, menganalisis outlier menggunakan metode IQR, mengonversi fitur kategorikal ke bentuk numerik, dan membagi dataset menggunakan metode train-test split.
 
 ---
@@ -362,15 +387,19 @@ Implementasi dilakukan dengan mengidentifikasi dan menangani nilai hilang, mengh
 #### 6.1.1 Deskripsi Model
 
 **Nama Model:** Logistic Regression
+
 **Teori Singkat:**  
+
 Logistic Regression adalah model klasifikasi dan algoritma machine learning yang digunakan untuk memprediksi hasil diskrit atau kategoris (seperti ya/tidak). Model ini menggabungkan seluruh fitur input secara linier, kemudian mengubah hasilnya menjadi nilai probabilitas antara 0 dan 1 menggunakan fungsi logistik.
 
 **Alasan Pemilihan:**  
+
 [Mengapa memilih model ini sebagai baseline?]
 Logistic Regression dipilih sebagai model baseline karena sederhana, mudah diimplementasikan, dan hasilnya mudah diinterpretasikan.
 
 #### 6.1.2 Hyperparameter
 **Parameter yang digunakan:**
+
 ```
 - C (regularization): 1.0
 - solver: 'lbfgs'
@@ -378,6 +407,7 @@ Logistic Regression dipilih sebagai model baseline karena sederhana, mudah diimp
 ```
 
 #### 6.1.3 Implementasi (Ringkas)
+
 ```python
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
@@ -400,6 +430,7 @@ y_pred_baseline = model_baseline.predict(X_test_scaled)
 #### 6.1.4 Hasil Awal
 
 **[Tuliskan hasil evaluasi awal, akan dijelaskan detail di Section 7]**
+
 Pada tahap ini, model baseline Logistic Regression menghasilkan akurasi sebesar 65,58% pada data uji, yang menunjukkan bahwa model mampu memberikan performa awal yang cukup baik dalam memprediksi penerimaan kupon oleh pengemudi. Berdasarkan classification report, model menunjukkan kinerja yang relatif lebih baik dalam mengidentifikasi kelas penolakan kupon (kelas 0) dengan nilai recall sebesar 68%, yang berarti sebagian besar pengemudi yang menolak kupon.
 
 ---
@@ -408,15 +439,19 @@ Pada tahap ini, model baseline Logistic Regression menghasilkan akurasi sebesar 
 #### 6.2.1 Deskripsi Model
 
 **Nama Model:** Random Forest
+
 **Teori Singkat:**  
+
 [Jelaskan bagaimana algoritma ini bekerja]
 Random Forest merupakan algoritma ML jenis ensemble learning yang menggabungkan banyak decision tree (pohon keputusan) untuk menghasilkan prediksi yang lebih akurat dan stabil dan tidak bergantung pada satu pola tertentu saja.
 
 **Alasan Pemilihan:**  
+
 [Mengapa memilih model ini?]
 Karena Model Random Forest mampu menangani data dengan karakteristik kompleks seperti kombinasi fitur numerik dan kategorikal, serta dapat menangkap hubungan non-linear antara kondisi perjalanan, karakteristik pengguna, dan penerimaan kupon.
 
 **Keunggulan:**
+
 - Mampu menangkap pola non-linear yang tidak dapat ditangani model linear.
 - Relatif tahan terhadap overfitting dibanding Decision Tree tunggal.
 
@@ -428,6 +463,7 @@ Karena Model Random Forest mampu menangani data dengan karakteristik kompleks se
 #### 6.2.2 Hyperparameter
 
 **Parameter yang digunakan:**
+
 ```
 - n_estimators: 100
 - random_state:42
@@ -438,6 +474,7 @@ Karena Model Random Forest mampu menangani data dengan karakteristik kompleks se
 -
 
 #### 6.2.3 Implementasi (Ringkas)
+
 ```python
 from sklearn.ensemble import RandomForestClassifier
 
@@ -453,6 +490,7 @@ y_pred_rf = rf.predict(X_test)
 #### 6.2.4 Hasil Model
 
 **[Tuliskan hasil evaluasi, akan dijelaskan detail di Section 7]**
+
 Dari hasil pengujian, Model Random Forest menghasilkan akurasi sebesar 73,83% pada data uji, yang menunjukkan peningkatan performa dibandingkan model baseline. Berdasarkan classification report, model ini mampu memberikan kinerja yang lebih seimbang pada kedua kelas. Nilai recall untuk kelas penolakan kupon (kelas 0) sebesar 65%, sedangkan recall untuk kelas penerimaan kupon (kelas 1) mencapai 81%, yang mengindikasikan bahwa Random Forest lebih efektif dalam mengidentifikasi penerimaan kupon. Secara keseluruhan, Random Forest mampu menangkap pola yang lebih kompleks dan memberikan performa prediksi yang lebih baik.
 
 ---
@@ -461,7 +499,7 @@ Dari hasil pengujian, Model Random Forest menghasilkan akurasi sebesar 73,83% pa
 
 #### 6.3.1 Deskripsi Model
 
-**Nama Model:** [Nama arsitektur, misal: CNN / LSTM / MLP]
+**Nama Model:** MLP
 
 ** (Centang) Jenis Deep Learning: **
 - [x] Multilayer Perceptron (MLP) - untuk tabular
@@ -473,6 +511,7 @@ Dari hasil pengujian, Model Random Forest menghasilkan akurasi sebesar 73,83% pa
 - [ ] Neural Collaborative Filtering - untuk recommender
 
 **Alasan Pemilihan:**  
+
 Model Multilayer Perceptron (MLP) dipilih karena dataset In-Vehicle Coupon Recommendation merupakan data tabular yang terdiri dari fitur numerik dan kategorikal hasil encoding. MLP mampu mempelajari hubungan non-linear antar fitur yang tidak dapat ditangkap secara optimal oleh model linear seperti Logistic Regression.
 
 #### 6.3.2 Arsitektur Model
@@ -501,6 +540,7 @@ Optimizer params: 5,700
 
 **Input shape:** n_features (jumlah kolom fitur (X) setelah seluruh preprocessing selesai)  
 **Preprocessing khusus untuk DL:**
+
 - Preprocessing yang dilakukan sebelum pelatihan model MLP meliputi:
 •	Encoding fitur kategorikal (One-Hot Encoding) untuk mengubah data non-numerik menjadi numerik.
 •	Normalisasi / Standardisasi fitur numerik menggunakan StandardScaler, sehingga setiap fitur memiliki skala yang sebanding.
@@ -508,6 +548,7 @@ Optimizer params: 5,700
 #### 6.3.4 Hyperparameter
 
 **Training Configuration:**
+
 ```
 - Optimizer: Adam
 - Learning rate: 0.005
@@ -522,6 +563,7 @@ Optimizer params: 5,700
 #### 6.3.5 Implementasi (Ringkas)
 
 **Framework:** TensorFlow/Keras
+
 ```python
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Dropout
@@ -569,9 +611,11 @@ print(confusion_matrix(y_test, y_pred_dl))
 #### 6.3.6 Training Process
 
 **Training Time:**  
+
 44 detik, bisa berubah.
 
 **Computational Resource:**  
+
 CPU platform: Google Colab
 
 **Training History Visualization:**
@@ -584,6 +628,7 @@ CPU platform: Google Colab
 
 **Analisis Training:**
 - Apakah model mengalami overfitting? Ya
+  
   Model Deep Learning menunjukkan overfitting ringan, yang ditandai dengan perbedaan performa antara data training dan validation, baik dari sisi loss maupun accuracy.
   Meskipun demikian, performa pada data testing masih stabil dan tidak mengalami penurunan signifikan, sehingga model masih mampu melakukan generalisasi dengan cukup baik.
 
@@ -594,6 +639,7 @@ CPU platform: Google Colab
   Karena dapat menyebabkan overfitting.
 
 #### 6.3.7 Model Summary
+
 ```
 | Layer (Type) | Output Shape | Parameter |
 |-------------|--------------|-----------|
@@ -672,6 +718,7 @@ Optimizer params: 5,700
 #### 7.2.1 Model 1 (Baseline)
 
 **Metrik:**
+
 ```
 - Accuracy: 0.65
 - Precision: 0.72
@@ -686,6 +733,7 @@ Optimizer params: 5,700
 #### 7.2.2 Model 2 (Advanced/ML)
 
 **Metrik:**
+
 ```
 - Accuracy: 0.73
 - Precision: 0.74
@@ -702,6 +750,7 @@ Optimizer params: 5,700
 #### 7.2.3 Model 3 (Deep Learning)
 
 **Metrik:**
+
 ```
 - Accuracy: 0.72
 - Precision: 0.72
@@ -850,6 +899,7 @@ Saran pengembangan untuk proyek selanjutnya:
 **Python Version:** 3.12.12
 
 **Main Libraries & Versions:**
+
 ```
 pandas: 2.2.2
 numpy: 2.0.2
