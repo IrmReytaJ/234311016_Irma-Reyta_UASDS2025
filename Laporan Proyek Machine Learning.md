@@ -229,7 +229,7 @@ Jelaskan kondisi dan permasalahan data:
 
 
 #### Visualisasi 1: Class Distribution Plot Distribusi target Y (terima vs tidak terima kupon)
-![klik](Images/.png)
+![Distribusi Target](images/target_distribution.png)
 
 
 **Insight:**  
@@ -237,14 +237,14 @@ Distribusi kelas target relatif seimbang dengan proporsi penerimaan kupon (kelas
 
 #### Visualisasi 2: Histogram Distribusi Usia
 
-![klik](Images/.png)
+![Histogram Distribusi Usia](images/histogram_age_distribution.png)
 
 **Insight:**  
 Distribusi usia tidak sepenuhnya simetris sehingga imputasi median lebih tepat.
 
 #### Visualisasi 3: Bar Plot Jenis Kupon vs Penerimaan
 
-![klik](Images/barplot_coupon_acceptance.png)
+![Barplot Coupon Acceptance](images/barplot_coupon_acceptance.png)
 
 **Insight:**  
 Beberapa jenis kupon memiliki tingkat penerimaan yang lebih tinggi dibandingkan jenis lainnya.
@@ -632,11 +632,12 @@ CPU platform: Google Colab
 
 **Training History Visualization:**
 
-[Insert plot loss dan accuracy/metric per epoch]
-
 **Contoh visualisasi yang WAJIB:**
 1. **Training & Validation Loss** per epoch
-2. **Training & Validation Accuracy/Metric** per epoch
+   ![Loss MLP](images/loss_mlp.png)
+
+3. **Training & Validation Accuracy/Metric** per epoch
+   ![Training & Validation Accuracy](images/accuracy_mlp.png)
 
 **Analisis Training:**
 - Apakah model mengalami overfitting? Tidak terlihat overfitting.
@@ -745,7 +746,7 @@ Model menggunakan dua hidden layer dengan aktivasi ReLU dan dropout 30% untuk me
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+![Confusion Matrix Logistic Regression](images/confusion_matrix_logistic_regression.png)
 
 #### 7.2.2 Model 2 (Advanced/ML)
 
@@ -759,7 +760,7 @@ Model menggunakan dua hidden layer dengan aktivasi ReLU dan dropout 30% untuk me
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+![Confusion Matrix Random Forest](images/confusion_matrix_random_forest.png)
 
 **Feature Importance (jika applicable):**  
 [Insert plot feature importance untuk tree-based models]
@@ -776,7 +777,7 @@ Model menggunakan dua hidden layer dengan aktivasi ReLU dan dropout 30% untuk me
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+![Confusion Matrix MLP](images/confusion_matrix_mlp.png)
 
 **Training History:**  
 [Sudah diinsert di Section 6.3.6]
@@ -796,7 +797,9 @@ Model menggunakan dua hidden layer dengan aktivasi ReLU dan dropout 30% untuk me
 
 
 **Visualisasi Perbandingan:**  
-[Insert bar chart atau plot perbandingan metrik]
+![Perbandingan Training Time](images/training_time_comparison.png)
+![Perbandingan Inference Time](images/inference_time_comparison.png)
+
 
 ### 7.4 Analisis Hasil
 
