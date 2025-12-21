@@ -1,7 +1,6 @@
 ## INFORMASI PROYEK
-
+Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine Learning dan Deep Learning
 **Judul Proyek:**  
-[(Contoh: "Klasifikasi Penyakit Daun Menggunakan CNN", "Prediksi Harga Rumah dengan Machine Learning", "Analisis Sentimen Ulasan Produk")]
 
 **Nama Mahasiswa:** Irma Reyta Julia Rahma
 **NIM:** 234311016
@@ -9,7 +8,7 @@
 **Mata Kuliah:** Data Science 
 **Dosen Pengampu:** Gus Nanang Syaifuddiin
 **Tahun Akademik:** 2025/5A 
-**Link GitHub Repository:** [URL Repository] 
+**Link GitHub Repository:** https://github.com/IrmReytaJ/234311016_Irma-Reyta_UASDS2025.git 
 **Link Video Pembahasan:** [URL Repository]
 
 ---
