@@ -5,7 +5,7 @@ Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine 
 ## 👤 Informasi
 - **Nama:** Irma Reyta Julia Rahma
 - **Repo:** https://github.com/IrmReytaJ/234311016_Irma-Reyta_UASDS2025.git
-- **Video:** [...]  
+- **Video:** https://youtu.be/tcVR0tDGgmE?si=hUhMO6rsD3yxfZKt
 
 ---
 
@@ -39,35 +39,84 @@ Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine 
 project/
 │
 ├── data/
-│   ├── raw/                         # Data mentah (asli)
+│   ├── raw/                         
 │   │   └── in-vehicle-coupon-recommendation.csv
 │   │
-│   └── processed/                   # Data hasil preprocessing (tidak di-commit)
+│   └── processed/                   
 │       └── coupon_processed.csv
 │
-├── notebooks/                       # Eksplorasi & eksperimen
+├── images/                          # Grafik & visualisasi (FINAL)
+│   ├── .gitkeep
+│   │
+│   ├── target_distribution.png
+│   ├── barplot_coupon_acceptance.png
+│   ├── histogram_age_distribution.png
+│   │
+│   ├── confusion_matrix_logistic_regression.png
+│   ├── confusion_matrix_random_forest.png
+│   ├── confusion_matrix_mlp.png
+│   │
+│   ├── accuracy_mlp.png
+│   ├── loss_mlp.png
+│   │
+│   ├── training_time_comparison.png
+│   └── inference_time_comparison.png
+│
+├── models/                          
+│   ├── baseline_logreg.pkl
+│   ├── random_forest.pkl
+│   └── mlp_model.h5
+│
+├── notebooks/                       
 │   └── 234311016_UAS_DS_2025.ipynb
 │
-├── src/                             # Source code utama
+├── src/                             
 │   ├── preprocess_data.py
 │   ├── train_logistic_regression.py
 │   ├── train_random_forest.py
 │   └── train_mlp.py
 │
-├── models/                          # Model hasil training
-│   ├── baseline_logreg.pkl
-│   ├── random_forest.pkl
-│   └── mlp_model.h5
-│
-├── images/                          # Grafik & visualisasi
-│   ├── confusion_matrix.png
-│   ├── roc_curve.png
-│   └── training_loss.png
-│
-├── requirements.txt                 # Dependency
-├── .gitignore
-└── README.md
+├── .gitignore                 
+├── Checklist Submit.md
+├── LICENSE                                     
+├── Laporan Proyek Machine Learning.md
+├── README.md          
+└── requirement.txt                  
 
+```
+# Cara Menjalankan Project
+
+**1. Clone Repository**
+```
+- clone https://github.com/username/nama-repo.git
+- cd nama-repo
+```
+**2. Install Depedency**
+```
+pip install -r requirements.txt
+```
+**3. Menjalankan Jupyter Notebook**
+```
+jupyter notebook
+Buka file: notebooks/234311016_UAS_DS_2025.ipynb
+```
+**4. Menjalankan Preprocessing Data**
+```
+- python src/preprocess_data.py
+Output akan tersimpan di folder:data/processed/
+```
+**5. Training Model Machine Learning**
+Jalankan perintah berikut dari root project:
+```
+- python src/train_logistic_regression.py
+- python src/train_random_forest.py
+- python src/train_mlp.py
+```
+**6. Hasil Output**
+```
+- Data bersih → data/processed/
+- Model terlatih → models/
+- Visualisasi → images/
 ```
 ---
 
