@@ -19,18 +19,18 @@ Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine 
 
 # 2. 📄 Problem & Goals
 **Problem Statements:**  
-- 1.	Diperlukan suatu model yang mampu memprediksi apakah seorang pengemudi akan menerima atau menolak kupon (Y) berdasarkan kondisi perjalanan, karakteristik pribadi, dan jenis kupon yang ditawarkan
-- 2.	Dataset terdiri dari berbagai fitur kategorikal dan numerik seperti waktu, cuaca, tujuan, serta kebiasaan pengguna, sehingga diperlukan pendekatan machine learning yang mampu mengenali pola dari kombinasi fitur tersebut
-- 3.	Data survei memiliki nilai kosong dan atribut kategorikal, sehingga diperlukan proses preprocessing data agar dapat digunakan secara optimal dalam pemodelan machine learning
-4.	Diperlukan perbandingan antara model baseline, model machine learning lanjutan, dan model deep learning untuk menentukan model dengan performa terbaik dalam memprediksi penerimaan kupon
+- Diperlukan suatu model yang mampu memprediksi apakah seorang pengemudi akan menerima atau menolak kupon (Y) berdasarkan kondisi perjalanan, karakteristik pribadi, dan jenis kupon yang ditawarkan
+- Dataset terdiri dari berbagai fitur kategorikal dan numerik seperti waktu, cuaca, tujuan, serta kebiasaan pengguna, sehingga diperlukan pendekatan machine learning yang mampu mengenali pola dari kombinasi fitur tersebut
+- Data survei memiliki nilai kosong dan atribut kategorikal, sehingga diperlukan proses preprocessing data agar dapat digunakan secara optimal dalam pemodelan machine learning
+- Diperlukan perbandingan antara model baseline, model machine learning lanjutan, dan model deep learning untuk menentukan model dengan performa terbaik dalam memprediksi penerimaan kupon
 
 
 **Goals:**  
-- 1.	Mengembangkan model ML yang mampu memprediksi penerimaan kupon oleh pengemudi berdasarkan kondisi perjalanan, karakteristik pengguna, dan jenis kupon yang ditawarkan.
-- 2.	Membangun dan membandingkan tiga pendekatan pemodelan, yaitu model baseline, model machine learning, dan model deep learning, untuk melihat perbedaan performa dari masing-masing pendekatan.
-- 3.	Mengevaluasi kinerja setiap model menggunakan metrik evaluasi yang sesuai dengan tugas klasifikasi sehingga hasil prediksi dapat diukur secara objektif.
-- 4.	Menentukan model dengan performa terbaik yang dapat digunakan sebagai dasar dalam pengambilan keputusan terkait pemberian kupon.
-- 5.	Menghasilkan proses pemodelan yang terstruktur dan dapat direproduksi melalui dokumentasi kode dan eksperimen yang jelas.
+- Mengembangkan model ML yang mampu memprediksi penerimaan kupon oleh pengemudi berdasarkan kondisi perjalanan, karakteristik pengguna, dan jenis kupon yang ditawarkan.
+- Membangun dan membandingkan tiga pendekatan pemodelan, yaitu model baseline, model machine learning, dan model deep learning, untuk melihat perbedaan performa dari masing-masing pendekatan.
+- Mengevaluasi kinerja setiap model menggunakan metrik evaluasi yang sesuai dengan tugas klasifikasi sehingga hasil prediksi dapat diukur secara objektif.
+- Menentukan model dengan performa terbaik yang dapat digunakan sebagai dasar dalam pengambilan keputusan terkait pemberian kupon.
+- Menghasilkan proses pemodelan yang terstruktur dan dapat direproduksi melalui dokumentasi kode dan eksperimen yang jelas.
  
 
 ---
@@ -38,24 +38,36 @@ Prediksi Penerimaan Kupon Promosi oleh Pengemudi Menggunakan Pendekatan Machine 
 ```
 project/
 │
-├── data/                   # Dataset (tidak di-commit, download manual)
+├── data/
+│   ├── raw/                         # Data mentah (asli)
+│   │   └── in-vehicle-coupon-recommendation.csv
+│   │
+│   └── processed/                   # Data hasil preprocessing (tidak di-commit)
+│       └── coupon_processed.csv
 │
-├── notebooks/              # Jupyter notebooks
-│   └── ML_Project.ipynb
+├── notebooks/                       # Eksplorasi & eksperimen
+│   └── 234311016_UAS_DS_2025.ipynb
 │
-├── src/                    # Source code
-│   
-├── models/                 # Saved models
-│   ├── model_baseline.pkl
-│   ├── model_rf.pkl
-│   └── model_cnn.h5
+├── src/                             # Source code utama
+│   ├── preprocess_data.py
+│   ├── train_logistic_regression.py
+│   ├── train_random_forest.py
+│   └── train_mlp.py
 │
-├── images/                 # Visualizations
-│   └── r
+├── models/                          # Model hasil training
+│   ├── baseline_logreg.pkl
+│   ├── random_forest.pkl
+│   └── mlp_model.h5
 │
-├── requirements.txt        # Dependencies
+├── images/                          # Grafik & visualisasi
+│   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   └── training_loss.png
+│
+├── requirements.txt                 # Dependency
 ├── .gitignore
 └── README.md
+
 ```
 ---
 
@@ -141,12 +153,14 @@ Gunakan environment: Gunakan environment berikut untuk memastikan eksperimen dap
 
 Python Version: 3.12.12
 
+**Main Libraries & Versions:**
+
 pandas ==2.2.2
 numpy == 2.0.2
 scikit-learn ==1.6.1
 matplotlib ==3.10.0
 seaborn ==.13.2
 
-# Deep Learning Framework
+**Deep Learning Framework**
 Tensorflow ==2.19.0
 
